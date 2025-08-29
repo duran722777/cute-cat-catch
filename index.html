@@ -59,7 +59,6 @@
         #start-btn:hover {
             background-color: #ff1493;
         }
-        /* 광고 영역 */
         .ad-container {
             margin-top: 15px;
         }
@@ -95,10 +94,11 @@
         let timeLeft = 30;
         let gameInterval, timerInterval;
 
+        // 안정적인 고양이 이미지 링크
         const catImages = [
-            'https://i.postimg.cc/qv7bGxQH/cat1.png',
-            'https://i.postimg.cc/Jhzt8vRb/cat2.png',
-            'https://i.postimg.cc/9F7pW1QC/cat3.png'
+            'https://placekitten.com/80/80',
+            'https://placekitten.com/81/80',
+            'https://placekitten.com/82/80'
         ];
 
         function randomPosition() {
@@ -126,6 +126,7 @@
 
             gameArea.appendChild(cat);
 
+            // 1.5초 후 자동 제거
             setTimeout(() => {
                 if (gameArea.contains(cat)) cat.remove();
             }, 1500);
