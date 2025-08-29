@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>귀여운 고양이 잡기 게임 🐱</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffe0e0, #fff0f5);
+            height: 100vh;
+            overflow: hidden;
+        }
+        h1 {
+            margin: 20px 0 0 0;
+            color: #ff69b4;
+            text-shadow: 1px 1px 2px #fff;
+        }
+        #game-area {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            height: 70%;
+            border: 3px dashed #ffb6c1;
+            border-radius: 15px;
+            margin-top: 20px;
+            background-color: #fff0f5;
+        }
+        .cat {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .cat.clicked {
+            transform: scale(1.2);
+            opacity: 0.5;
+        }
+        #score-board {
+            margin-top: 15px;
+            font-size: 20px;
+            color: #ff1493;
+        }
+        #start-btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ff69b4;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #start-btn:hover {
+            background-color: #ff1493;
+        }
+        /* 광고 영역 */
+        .ad-container {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>귀여운 고양이 잡기 🐱</h1>
+    <div id="game-area"></div>
+    <div id="score-board">점수: 0 | 시간: 30초</div>
+    <button id="start-btn">게임 시작!</button>
+
+    <div class="ad-container">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4634078773523032"
+            crossorigin="anonymous"></script>
+        <ins class="adsbygoogle"
+            style="display:block"
+            data-ad-client="ca-pub-4634078773523032"
+            data-ad-slot="1234567890"
+            data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <script>
+        const gameArea = document.getElementById('game-area');
+        const scoreBoard = document.getElementById('score-board');
+        const startBtn = document.getElementById('start-btn');
+
+        let score = 0;
+        let timeLeft = 30;
+        let gameInterval, timerInterval;
+
+        const catImages = [
+            'https://i.postimg.cc/qv7bGxQH/cat1.png',
+            'https://i.postimg.cc/Jhzt8vRb/cat2.png',
+            'https://i.postimg.cc/9F7pW1QC/cat3.png'
+        ];
+
+        function randomPosition() {
+            const areaRect = gameArea.getBoundingClientRect();
+            const x = Math.random() * (areaRect.width - 80);
+            const y = Math.random() * (areaRect.height - 80);
+            return { x, y };
+        }
+
+        function spawnCat() {
+            const cat = document.createElement('img');
+            cat.src = catImages[Math.floor(Math.random() * catImages.length)];
+            cat.classList.add('cat');
+
+            const pos = randomPosition();
+            cat.style.left = pos.x + 'px';
+            cat.style.top = pos.y + 'px';
+
+            cat.addEventListener('click', () => {
+                score++;
+                scoreBoard.textContent = `점수: ${score} | 시간: ${timeLeft}초`;
+                cat.classList.add('clicked');
+                setTimeout(() => cat.remove(), 200);
+            });
+
+            gameArea.appendChild(cat);
+
+            setTimeout(() => {
+                if (gameArea.contains(cat)) cat.remove();
+            }, 1500);
+        }
+
+        function startGame() {
+            score = 0;
+            timeLeft = 30;
+            scoreBoard.textContent = `점수: ${score} | 시간: ${timeLeft}초`;
+            gameArea.innerHTML = '';
+
+            gameInterval = setInterval(spawnCat, 800);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                scoreBoard.textContent = `점수: ${score} | 시간: ${timeLeft}초`;
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            alert(`게임 종료! 최종 점수: ${score}점 🎉`);
+        }
+
+        startBtn.addEventListener('click', startGame);
+    </script>
+
+</body>
+</html>
